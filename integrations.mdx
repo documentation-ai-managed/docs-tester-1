@@ -1,0 +1,181 @@
+---
+title: Integrations and Extensions
+description: Connect Tester with third-party tools and services to build comprehensive IoT ecosystems and automate workflows across your operations.
+---
+
+## Overview
+
+Tester supports seamless integrations with popular third-party services, enabling you to create powerful IoT workflows. Connect to APIs, set up webhooks for real-time events, link with cloud platforms, and integrate industry-specific tools. This guide covers setup instructions, code examples, and best practices to ensure secure, scalable connections.
+
+<Callout kind="info">
+Tester provides SDKs for JavaScript, Python, and REST APIs. Check the [API reference](/api-reference) for full endpoint details.
+</Callout>
+
+## Supported Integrations
+
+Explore key integrations categorized by use case. Use these to extend Tester's capabilities in your manufacturing or IoT operations.
+
+<Columns cols={3}>
+  <Card title="APIs & SDKs" icon="code" href="#apis-sdks">
+    Connect via official SDKs or direct API calls.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive real-time event notifications.
+  </Card>
+  <Card title="Cloud Services" icon="cloud" href="#cloud">
+    Integrate with AWS, Azure, and more.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks allow Tester to push events to your endpoint, such as device status updates or production alerts.
+
+### Prerequisites
+- A public HTTPS endpoint (e.g., `https://your-webhook-url.com/webhook`)
+- Valid API key from Tester dashboard
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    In the Tester dashboard, navigate to Integrations > Webhooks and click "New Webhook".
+    
+    Specify your endpoint URL and select events like `device.connected` or `alert.triggered`.
+  </Step>
+  <Step title="Configure Headers" icon="settings">
+    Add authentication headers, such as `Authorization: Bearer YOUR_TOKEN`.
+  </Step>
+  <Step title="Test Webhook" icon="play">
+    Trigger a test event and verify receipt at your endpoint.
+  </Step>
+</Steps>
+
+### Webhook Payload Example
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Handle incoming webhook
+  app.post('/webhook', (req, res) => {
+    const event = req.body;
+    console.log('Event:', event);
+    
+    if (event.type === 'device.connected') {
+      // Process device connection
+      handleDeviceConnection(event.data);
+    }
+    
+    res.status(200).send('OK');
+  });
+  ```
+  ```python
+  # Handle incoming webhook
+  from flask import Flask, request
+
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      event = request.json
+      print('Event:', event)
+      
+      if event['type'] == 'device.connected':
+          # Process device connection
+          handle_device_connection(event['data'])
+      
+      return 'OK', 200
+  ```
+</CodeGroup>
+
+<ParamField path="event" param-type="object" required="true">
+  The event object containing `type`, `data`, and `timestamp`.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="false">
+  Bearer token for secure access: `Bearer YOUR_TOKEN`.
+</ParamField>
+
+## Cloud Service Integrations
+
+Connect Tester to major cloud providers for data storage, processing, and analytics.
+
+<Tabs>
+  <Tab title="AWS" icon="cloud">
+    Use AWS IoT Core or Lambda for event processing.
+    
+    <CodeGroup tabs="Node.js,Boto3">
+      ```javascript
+      const AWS = require('aws-sdk');
+      const iot = new AWS.Iot();
+
+      // Publish Tester event to AWS IoT topic
+      iot.publish({
+        topic: 'tester/events',
+        payload: JSON.stringify(eventData),
+        qos: 1
+      }).promise();
+      ```
+      ```python
+      import boto3
+
+      # Publish Tester event to AWS IoT topic
+      iot = boto3.client('iot-data')
+      
+      iot.publish(
+          topic='tester/events',
+          payload=json.dumps(event_data),
+          qos=1
+      )
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Azure" icon="database">
+    Integrate with Azure IoT Hub or Event Grid.
+    
+    ```javascript
+    const { EventHubProducerClient } = require("@azure/event-hubs");
+
+    const producer = new EventHubProducerClient("EVENT_HUB_CONNECTION_STRING");
+    
+    // Send Tester event
+    await producer.sendBatch([eventData]);
+    ```
+  </Tab>
+</Tabs>
+
+## Industry-Specific Integrations
+
+Tailor Tester for manufacturing environments with these tools.
+
+<Columns cols={2}>
+  <Card title="PLC Systems" icon="settings">
+    Connect to Siemens or Rockwell via OPC UA protocol.
+  </Card>
+  <Card title="ERP Systems" icon="package">
+    Sync data with SAP or Oracle ERP using REST APIs.
+  </Card>
+</Columns>
+
+## Best Practices
+
+<Expandable title="Secure Connections" default-open="true">
+  Always use HTTPS endpoints and validate payloads with HMAC signatures. Rotate API keys regularly and limit webhook scopes to necessary events.
+</Expandable>
+
+<Callout kind="tip">
+  Monitor integration performance using Tester's dashboard analytics. Scale connections by implementing queues for high-volume events.
+</Callout>
+
+```mermaid
+sequenceDiagram
+    participant U as User/Device
+    participant T as Tester API
+    participant W as Webhook Endpoint
+    participant C as Cloud Service
+    
+    U->>T: Send Event
+    T->>W: POST Webhook
+    W->>C: Forward Data
+    C-->>W: ACK
+    W-->>T: 200 OK
+```
+
+For advanced setups, refer to the [Quickstart](/quickstart) or [Authentication](/authentication) guides.

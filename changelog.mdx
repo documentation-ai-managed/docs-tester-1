@@ -1,0 +1,142 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements in Tester to stay informed about platform enhancements.
+---
+
+## Recent Updates
+
+Stay current with Tester's evolution. Review the latest releases below to understand new IoT integrations, AI enhancements, and fixes that improve your manufacturing workflows.
+
+<Update label="2024-11-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time IoT sensor monitoring dashboard for manufacturing lines
+- Introduced AI-powered predictive maintenance alerts using machine learning models
+- Enhanced webhook support for seamless integration with external logistics systems
+
+## Improvements
+
+- Optimized data processing speeds by `>30%` for high-volume sensor data
+- Improved mobile responsiveness on the production monitoring interface
+
+## Bug Fixes
+
+- Fixed intermittent connection drops in warehouse IoT device tracking
+- Resolved API rate limiting issues during peak production hours
+
+</Update>
+
+<Update label="2024-10-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched food processing industry template with temperature and humidity sensors
+- Added customizable AI analytics reports for foundry operations
+
+## Bug Fixes
+
+- Corrected data synchronization errors between Tester dashboard and on-premise devices
+- Patched security vulnerability in legacy authentication endpoints (CVE-2024-XXXX)
+
+## Deprecations
+
+- Legacy `{v1_api_key}` format deprecated; migrate to `{api_key_v2}` by 2025-01-01
+
+<Expandable title="Migration Guide" default-open="true">
+
+To migrate, update your configuration:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Old
+  const config = { apiKey: 'v1_api_key' };
+  
+  // New
+  const config = { apiKey: 'api_key_v2' };
+  ```
+  ```python
+  # Old
+  config = {'api_key': 'v1_api_key'}
+  
+  # New
+  config = {'api_key': 'api_key_v2'}
+  ```
+</CodeGroup>
+
+</Expandable>
+
+</Update>
+
+<Update label="2024-09-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core IoT platform for manufacturing, warehouse, and logistics monitoring
+- AI-driven anomaly detection for agriculture and mining sensors
+- Basic dashboard with real-time data visualization
+
+## Breaking Changes
+
+- Initial API structure standardized to RESTful endpoints at `https://api.example.com/v1`
+
+</Update>
+
+## Upcoming Roadmap
+
+Discover what's next for Tester. These features will further enhance your IoT and AI capabilities across industries like healthcare and mining.
+
+<Columns cols={3}>
+  <Card title="Q1 2025: Advanced AI" icon="zap" href="/concepts/ai-features">
+    Edge AI processing directly on IoT devices for zero-latency insights.
+  </Card>
+  <Card title="Q2 2025: Multi-Tenant" icon="users" href="/guide/multi-tenant">
+    Support for enterprise-scale deployments with isolated workspaces.
+  </Card>
+  <Card title="Q3 2025: Blockchain Integration" icon="shield" href="/authentication/blockchain">
+    Secure, tamper-proof data logging for supply chain transparency.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+Subscribe to our newsletter or follow Tester on GitHub for release notifications. Check the [full release notes](https://github.com/example/tester/releases) for detailed commit histories.
+</Callout>
+
+## How to Upgrade
+
+Follow these steps to update Tester seamlessly.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your configurations and sensor data.
+
+````bash
+tester-cli backup --output=backup.json
+````
+
+  </Step>
+  <Step title="Update Package" icon="download">
+    Install the latest version.
+
+<CodeGroup tabs="npm,yarn">
+  ````bash
+npm install tester@latest
+````
+  ````bash
+yarn add tester@latest
+````
+</CodeGroup>
+
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Apply database schema updates.
+
+````bash
+tester migrate up
+````
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Test your IoT connections and dashboards.
+  </Step>
+</Steps>

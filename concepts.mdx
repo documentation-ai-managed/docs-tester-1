@@ -1,0 +1,160 @@
+---
+title: Core Concepts in Tester
+description: Understand the foundational elements of Tester's IoT platform, including devices, data flows, and AI-driven analytics for effective implementation.
+---
+
+## Overview
+
+Tester provides a comprehensive IoT platform that connects devices, processes data in real-time, and leverages AI for actionable insights. You manage thousands of sensors across manufacturing floors, warehouses, and logistics hubs. Core concepts include device connectivity, data pipelines, AI models, and the overall architecture.
+
+<Callout kind="info">
+Master these concepts to design scalable IoT solutions tailored to your operations.
+</Callout>
+
+## Key Concepts
+
+Explore the foundational building blocks of Tester through these core areas.
+
+<Columns cols={3}>
+  <Card title="Device Management" icon="smartphone" href="#device-management">
+    Register, monitor, and update IoT devices like sensors and gateways.
+  </Card>
+  <Card title="Data Pipelines" icon="database" href="#data-pipelines">
+    Ingest and process streaming data with low latency.
+  </Card>
+  <Card title="AI Analytics" icon="cpu" href="#ai-analytics">
+    Deploy models for predictive maintenance and optimization.
+  </Card>
+</Columns>
+
+## Platform Architecture
+
+Tester's architecture follows a layered approach: edge devices send data to gateways, which forward it to the cloud for processing.
+
+```mermaid
+graph TD
+    A[Sensors] --> B[Gateways]
+    B --> C[Edge Computing]
+    C --> D[Data Ingestion API]
+    D --> E[Real-time Processing]
+    E --> F[AI Models]
+    F --> G[Analytics Dashboard]
+    G --> H[User Applications]
+```
+
+This design ensures `<1s` latency for critical operations while scaling to millions of data points.
+
+## Device Management and Connectivity
+
+### IoT Device Lifecycle
+
+You onboard devices via the Tester dashboard at `https://dashboard.example.com/devices`. Key steps include registration, firmware updates, and health monitoring.
+
+<Steps>
+  <Step title="Register Device" icon="plus">
+    Create a device entry with a unique ID.
+
+````javascript
+// Example registration payload
+const deviceData = {
+  id: "sensor-12345",
+  type: "temperature-sensor",
+  location: "factory-floor-1"
+};
+````
+
+  </Step>
+  <Step title="Connect via MQTT" icon="link">
+    Use secure MQTT for connectivity.
+
+````javascript
+const mqtt = require('mqtt');
+const client = mqtt.connect('mqtt://api.example.com:1883', {
+  username: 'YOUR_TOKEN',
+  password: 'your-token-here'
+});
+client.on('connect', () => {
+  client.publish('tester/devices/sensor-12345/data', JSON.stringify({ temp: 24.5 }));
+});
+````
+  </Step>
+  <Step title="Monitor Status" icon="activity">
+    View real-time status and alerts.
+  </Step>
+</Steps>
+
+## Data Ingestion and Processing
+
+Data flows from devices through pipelines supporting Kafka, MQTT, and HTTP.
+
+<Tabs>
+  <Tab title="Real-time Pipeline" icon="zap">
+    Process streams with Tester's ingestion API.
+
+````python
+import requests
+response = requests.post(
+  'https://api.example.com/v1/data/ingest',
+  json={'device_id': 'sensor-12345', 'value': 24.5, 'timestamp': '2024-01-01T12:00:00Z'},
+  headers={'Authorization': 'Bearer YOUR_TOKEN'}
+)
+````
+
+    <Callout kind="tip">
+    Use batch ingestion for high-volume sensors.
+    </Callout>
+  </Tab>
+  <Tab title="Batch Processing" icon="package">
+    Handle historical data uploads.
+
+````bash
+curl -X POST https://api.example.com/v1/data/batch \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d @data.json
+````
+  </Tab>
+</Tabs>
+
+## AI Models for Optimization
+
+Tester's AI suite includes pre-built models for predictive maintenance.
+
+<ParamField path="device_id" param-type="string" required="true">
+Device identifier for model input.
+</ParamField>
+
+<ParamField body="temperature" param-type="number">
+Sensor reading threshold.
+</ParamField>
+
+<ResponseField name="prediction" field-type="string">
+"healthy" or "maintenance_needed".
+</ResponseField>
+
+<ResponseField name="confidence" field-type="number">
+Model confidence score (0-1).
+</ResponseField>
+
+## Key Terminology
+
+<ExpandableGroup>
+  <Expandable title="Sensors" default-open="true">
+    Physical devices capturing environmental data like temperature, vibration, or pressure. Connect via protocols like MQTT or CoAP.
+  </Expandable>
+  <Expandable title="Gateways">
+    Bridge between sensors and the cloud, handling protocol translation and local processing.
+  </Expandable>
+  <Expandable title="Edge Computing">
+    Run analytics on gateways to reduce latency and bandwidth. Process data before cloud upload.
+  </Expandable>
+</ExpandableGroup>
+
+| Term          | Description                          | Example Use Case          |
+|---------------|--------------------------------------|---------------------------|
+| Sensors      | Data capture devices                 | Temperature monitoring   |
+| Gateways     | Network bridges                      | Factory floor aggregation|
+| Edge Computing | Local processing                    | Real-time alerts         |
+
+<Callout kind="success">
+Apply these concepts to build robust IoT solutions. Start with device onboarding in the dashboard.
+</Callout>
